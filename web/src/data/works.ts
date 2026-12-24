@@ -1,17 +1,4 @@
-// 作品集数据（双语）。5 大板块 → 点击展开作品详情。
-// 纯数据驱动：增删板块 / 作品只改本文件，Works.jsx 仅负责渲染。
-//
-// 板块字段：
-//   id        唯一标识（用于 framer layoutId 共享元素动画）
-//   no        编号 '01'…'05'
-//   title     板块标题
-//   tagline   索引行右侧一句话
-//   items[]   扁平作品列表：{ name, meta?, tags?, link? }
-//             点击 item 弹出全屏详情，可补充可选媒体/文案字段：
-//             { image?, video?, year?, desc? }（缺省时媒体用占位、简介回退 meta/标签）
-//   groups[]  分组作品（与 items 二选一）：{ heading, items: string[] }
-//   awards[]  奖项 chip（可选）
-//   footer    底部技术/备注一行（可选）
+// Works portfolio data (English). Pure data-driven — Works.tsx renders this list.
 
 export interface WorkListItem {
   name: string
@@ -19,6 +6,7 @@ export interface WorkListItem {
   tags?: string[]
   link?: string
   slug?: string
+  desc?: string
 }
 
 export interface WorkGroup {
@@ -51,171 +39,158 @@ export interface WorksLang {
   sections: WorkSection[]
 }
 
-export const WORKS: Record<'zh' | 'en', WorksLang> = {
-  zh: {
-    title: 'Works',
-    closeLabel: '返回',
-    openLabel: '展开作品',
-    hint: '继续下滑',
-    awardsLabel: '获奖',
-    visitLabel: '访问作品',
-    detailPlaceholder: '你的作品介绍',
-    phImageLabel: '图片 / 视频',
-    phButtonLabel: '跳转按钮',
-    countLabel: (n) => `${n} 件作品`,
-    sections: [
-      {
-        id: 'ad',
-        no: '01',
-        title: '广告项目',
-        tagline: '坏打印机工作室',
-        items: [
-          { name: '谁在弹古琴', meta: '互动项目', slug: 'guqin' },
-          { name: '新加坡联合早报 · 校园时光机', meta: '互动项目', slug: 'time-machine' },
-          { name: '动画合集', meta: '动画', slug: 'animation-collection' },
-          { name: '其他作品', slug: 'other-works' },
-        ],
-        awards: ['虎啸奖', 'FWA', 'Awwwards'],
-      },
-      {
-        id: 'maker',
-        no: '02',
-        title: '自媒体',
-        tagline: '23 万关注 ｜ 年更博主',
-        items: [
-          {
-            name: '我把工作室的玻璃墙改造成了游戏机',
-            meta: '1700 万 播放',
-            tags: ['B站每周必看', 'B站热搜'],
-            slug: 'glass-wall-arcade',
-          },
-          {
-            name: '我把代码写入狗狗的衣服里',
-            meta: '900 万 播放',
-            tags: ['微博 / 抖音 / B站 三平台热搜榜'],
-            slug: 'dog-code-clothes',
-          },
-          {
-            name: '我把 Switch 放大十倍，做成了智能猫窝',
-            meta: '500 万 播放',
-            tags: ['B站每周必看'],
-            slug: 'switch-cat-house',
-          },
-          { name: '我们在80年代的红白机游戏里结婚啦！！', slug: 'retro-game-wedding' },
-        ],
-        footer: '3D 建模 · 3D 打印 · PCB 设计 · 嵌入式开发 · 软件开发 · 动画包装',
-      },
-      {
-        id: 'product',
-        no: '03',
-        title: '产品',
-        tagline: 'ZOOOP',
-        items: [
-          { name: 'ZOOOP', meta: 'AI 原生创作平台', link: 'https://zooop.ai/', slug: 'zooop' },
-        ],
-      },
-      {
-        id: 'graphics',
-        no: '04',
-        title: '个人业余作品',
-        tagline: 'Raymarching · WebGL · Blender',
-        items: [
-          { name: 'Raymarching', slug: 'raymarching' },
-          { name: 'WebGL', slug: 'webgl' },
-          { name: 'Blender', slug: 'blender' },
-          { name: '其他业余作品', slug: 'other-side-works' },
-        ],
-      },
-    ],
-  },
+export const WORKS: Record<'en', WorksLang> = {
   en: {
     title: 'Works',
     closeLabel: 'Back',
     openLabel: 'Explore',
     hint: 'Keep scrolling',
-    awardsLabel: 'Awards',
-    visitLabel: 'Visit site',
-    detailPlaceholder: 'Your work description',
-    phImageLabel: 'Image / Video',
-    phButtonLabel: 'Link button',
+    awardsLabel: 'Highlights',
+    visitLabel: 'Open link',
+    detailPlaceholder: 'Project details coming soon.',
+    phImageLabel: 'Preview',
+    phButtonLabel: 'Link',
     countLabel: (n) => `${n} works`,
     sections: [
       {
-        id: 'ad',
+        id: 'ai-llm',
         no: '01',
-        title: 'Advertising',
-        tagline: 'HOTSAR · Bad Printer',
+        title: 'AI & LLM Systems',
+        tagline: 'RAG · Multi-Agent · Ollama',
         items: [
-          { name: 'Who’s Talking About Guqin', meta: 'Interactive', slug: 'guqin' },
-          { name: 'Lianhe Zaobao · Campus Time Machine', meta: 'Interactive', slug: 'time-machine' },
-          { name: 'Animation Reel', meta: 'Animation', slug: 'animation-collection' },
-          { name: 'Other works', slug: 'other-works' },
+          {
+            name: 'Offline Multi-Format RAG Pipeline',
+            meta: 'Dec 2025 – Jan 2026',
+            tags: ['Python', 'LangChain', 'FAISS', 'Ollama'],
+            link: 'https://github.com/RYUKxAYU/Rag-System.git',
+            slug: 'offline-rag-pipeline',
+            desc: 'Fully offline, privacy-preserving CLI RAG application that ingests PDF, DOCX, TXT, and Markdown documents and answers questions with local Ollama models. Implements three-stage retrieval (metadata pre-filtering, FAISS HNSW vector search, and metadata post-filtering), token-aware context deduplication with source citations, multi-turn chat memory, and optional OpenAI and Anthropic support.',
+          },
+          {
+            name: 'Council Debate Multi-Agent System',
+            meta: 'Multi-Agent',
+            tags: ['LLMs', 'Orchestration', 'Multi-Agent'],
+            link: 'https://github.com/RYUKxAYU/Multi-Agentic-Debate-Council',
+            slug: 'council-debate-agents',
+            desc: 'Multi-agent architecture where LLM agents take distinct roles in a structured debate format, implementing controlled execution flow, turn management, and consensus evaluation.',
+          },
+          {
+            name: 'CSV AI Agent',
+            meta: 'Live Demo',
+            tags: ['AI Agent', 'CSV Analytics', 'Web App'],
+            link: 'https://csv-ai-agent-orcin.vercel.app/',
+            slug: 'csv-ai-agent',
+            desc: 'Interactive web application for uploading CSV files and asking natural-language questions about the dataset using AI.',
+          },
         ],
-        awards: ['Tiger Roar', 'FWA', 'Awwwards'],
+        footer: 'Python · LangChain · FAISS · Ollama · Vector DBs · Embeddings · Prompt Engineering',
       },
       {
-        id: 'maker',
+        id: 'ml-data',
         no: '02',
-        title: 'Content Creator',
-        tagline: '230K followers',
+        title: 'ML & Predictive Systems',
+        tagline: 'scikit-learn · XGBoost · Time-Series',
         items: [
           {
-            name: '“I Turned the Studio’s Glass Wall into a Game Console”',
-            meta: '17M views',
-            tags: ['Bilibili Weekly Picks', 'Bilibili Trending'],
-            slug: 'glass-wall-arcade',
+            name: 'AI-Based Green Budget Optimizer',
+            meta: 'Feb 2026 – May 2026',
+            tags: ['Python', 'scikit-learn', 'pandas', 'Random Forest'],
+            link: 'https://github.com/RYUKxAYU/AI-based-budget-optimization-.git',
+            slug: 'green-budget-optimizer',
+            desc: 'Modular ML pipeline forecasting Air Quality Index (AQI) with a Random Forest model using lag, rolling, and seasonal features with time-series cross-validation across 5 Indian cities, paired with a policy simulator and greedy optimizer allocating environmental budgets by predicted AQI improvement per rupee crore.',
           },
           {
-            name: '“I Wrote Code into My Dog’s Clothes”',
-            meta: '9M views',
-            tags: ['Trending on Weibo / Douyin / Bilibili'],
-            slug: 'dog-code-clothes',
+            name: 'NCAA Tournament Predictor',
+            meta: 'Kaggle · 2025',
+            tags: ['XGBoost', 'Feature Eng.', '10-Fold CV'],
+            link: 'https://www.kaggle.com/code/ayushsq/improvement-2-3-25?scriptVersionId=225372452',
+            slug: 'ncaa-predictor',
+            desc: 'XGBoost bracket prediction model for the 2025 NCAA basketball tournament built with Elo ratings, seed differences, team stats, historical performance metrics, and log-loss optimization through 10-fold cross-validation and data clipping.',
           },
           {
-            name: '“I Made a 10× Switch into a Smart Cat House”',
-            meta: '5M views',
-            tags: ['Bilibili Weekly Picks'],
-            slug: 'switch-cat-house',
+            name: 'AI Archaeological Site Discovery',
+            meta: 'OpenAI-Z Challenge',
+            tags: ['GPT-4', 'Folium', 'Geospatial'],
+            slug: 'archaeological-discovery',
+            desc: 'Entry for the OpenAI-Z Challenge combining GPT-4 historical text analysis, satellite imagery processing, Folium geospatial visualization, and modular Python scripts with iterative refinement to identify undiscovered archaeological sites.',
           },
-          { name: '“We Got Married in an 80s Famicom Game!!”', slug: 'retro-game-wedding' },
         ],
-        footer: 'Tech: 3D modeling · 3D printing · PCB design · embedded · software · motion graphics',
+        footer: 'XGBoost · scikit-learn · Pandas · NumPy · Time-Series CV · Anomaly Detection',
       },
       {
-        id: 'product',
+        id: 'systems-oss',
         no: '03',
-        title: 'Products',
-        tagline: 'ZOOOP',
+        title: 'Backend & Open Source',
+        tagline: 'Go · Kafka · Browser Tools',
         items: [
-          { name: 'ZOOOP', meta: 'AI-native creation platform', link: 'https://zooop.ai/', slug: 'zooop' },
+          {
+            name: 'Fleet Management Backend (Trackora)',
+            meta: 'Mar 2026 – Aug 2026',
+            tags: ['Go', 'Kafka', 'Azure', 'PostgreSQL', 'Grafana'],
+            slug: 'trackora-fleet-backend',
+            desc: 'Proprietary fleet management backend built from scratch in Go with API gateways and background workers, Apache Kafka pipelines streaming data from an Azure sandbox into containerized services and PostgreSQL, Grafana monitoring dashboards, and dedicated API test cases for every function.',
+          },
+          {
+            name: 'AdBlocker-Hybrid-AI',
+            meta: 'Open Source',
+            tags: ['Adaptive AI', 'Browser', 'Open Source'],
+            link: 'https://github.com/RYUKxAYU/AdBlocker-Hybrid-AI',
+            slug: 'adblocker-hybrid-ai',
+            desc: 'Free, lightweight open-source adaptive ad blocker that dynamically detects unregistered ads and appends new ad signatures to its blocking script — designed for fast page loads.',
+          },
+          {
+            name: 'AdBlocker-Hybrid-AI · Demo Video',
+            meta: 'YouTube Demo',
+            tags: ['Demo', 'Open Source'],
+            link: 'https://youtu.be/e6dacyBqMiU',
+            slug: 'adblocker-demo',
+            desc: 'Video walkthrough showcasing dynamic detection of unregistered ads and automatic signature updates in AdBlocker-Hybrid-AI.',
+          },
         ],
+        footer: 'Go · FastAPI · Apache Kafka · Docker · Azure · GCP · PostgreSQL · Grafana · Prometheus',
       },
       {
-        id: 'graphics',
+        id: 'research-graphics',
         no: '04',
-        title: 'Side Projects',
-        tagline: 'Raymarching · WebGL · Blender',
+        title: 'Research & Exploration',
+        tagline: 'IEEE · ICPC · PyTorch · Graphics',
         items: [
-          { name: 'Raymarching', slug: 'raymarching' },
-          { name: 'WebGL', slug: 'webgl' },
-          { name: 'Blender', slug: 'blender' },
-          { name: 'Other side projects', slug: 'other-side-works' },
+          {
+            name: 'IEEE Research — NLP for Indian Languages',
+            meta: 'Published',
+            tags: ['IEEE', 'NLP', 'Research'],
+            slug: 'ieee-nlp-indian-languages',
+            desc: 'Peer-reviewed IEEE conference publication focused on Natural Language Processing for Indian languages.',
+          },
+          {
+            name: 'Neural Style Transfer Art Generator',
+            meta: 'PyTorch',
+            tags: ['PyTorch', 'Deep Learning', 'UI'],
+            slug: 'neural-style-transfer',
+            desc: 'PyTorch implementation of Neural Style Transfer (NST) featuring an interactive UI with adjustable style intensity sliders, post-processing enhancements, and custom dataset training.',
+          },
+          {
+            name: 'Computer Graphics Toolkit',
+            meta: 'From Scratch',
+            tags: ['3D Graphics', 'Shaders', 'Bézier'],
+            slug: 'computer-graphics-toolkit',
+            desc: 'Academic computer graphics toolkit built from scratch covering clipping algorithms, full rendering pipelines, Bézier curves, interactive mouse-event input systems, 3D transformations, and custom shaders.',
+          },
+        ],
+        awards: [
+          'ICPC Challenge 2026 · Top 2% Global (Huawei)',
+          'Published IEEE Researcher',
+          'Kaggle · LeetCode · Codeforces Top 10%',
         ],
       },
     ],
   },
 }
 
-// 板块配图（横向画廊每张卡片左侧的整高封面）。放到 public/works/covers/ 下。
-// 缺图时左栏用大编号渐变占位，放入图片后自动点亮。
-export const SECTION_COVERS: Record<string, string> = {
-  ad: `${import.meta.env.BASE_URL}works/covers/ad.jpg`,
-  maker: `${import.meta.env.BASE_URL}works/covers/maker.jpg`,
-  product: `${import.meta.env.BASE_URL}works/covers/product.jpg`,
-  graphics: `${import.meta.env.BASE_URL}works/covers/graphics.jpg`,
-}
+// Section cover images (optional). When omitted, Works.tsx renders the numbered gradient fallback.
+export const SECTION_COVERS: Record<string, string> = {}
 
-// 统计一个板块的作品数（items 或 groups 求和），用于索引行 hover 显示
+// Count total works in a section (items or groups)
 export function sectionCount(section: WorkSection): number {
   if (section.items) return section.items.length
   if (section.groups) return section.groups.reduce((n, g) => n + g.items.length, 0)

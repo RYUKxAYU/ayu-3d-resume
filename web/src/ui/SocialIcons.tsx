@@ -1,40 +1,42 @@
 import type { SVGProps } from 'react'
 
-// 简化的单色平台图标（currentColor），契合深色画面。
-// 如需官方多彩 logo，替换对应 path 即可。
+// Minimal monochrome platform icons (currentColor) for Ayush Yadav's profiles.
 
-export function DouyinIcon(props: SVGProps<SVGSVGElement>) {
-  // 音符 + 旗 —— 抖音的标志性符号
+export function GitHubIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M13 3h3a5 5 0 0 0 4.6 4.98V11A8 8 0 0 1 16 9.6V15a6 6 0 1 1-6-6c.34 0 .67.03 1 .08v3.12A3 3 0 1 0 13 15V3z" />
+      <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z" />
     </svg>
   )
 }
 
-export function BilibiliIcon(props: SVGProps<SVGSVGElement>) {
-  // 电视机 + 两根天线
+export function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M7 3l3 3M17 3l-3 3" />
-      <rect x="3" y="6" width="18" height="13" rx="3.5" />
-      <path d="M9 11v2M15 11v2" />
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
     </svg>
   )
 }
 
-export function XiaohongshuIcon(props: SVGProps<SVGSVGElement>) {
-  // 圆角方块 + 爱心
+export function LeetCodeIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M12 16.2c-2.1-1.5-4-3-4-5.1A2.1 2.1 0 0 1 12 9.9a2.1 2.1 0 0 1 4 1.2c0 2.1-1.9 3.6-4 5.1z" fill="currentColor" />
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M13.48 0a1.37 1.37 0 0 0-.96.44L7.12 6.23 3.26 10.35a1.3 1.3 0 0 0 0 1.78l3.86 4.13 5.4 5.79a1.37 1.37 0 0 0 1.92 0l3.86-4.13a1.3 1.3 0 0 0 0-1.78l-3.86-4.13-.04-.04 3.85-4.13a1.3 1.3 0 0 0 0-1.78L14.44.44A1.37 1.37 0 0 0 13.48 0zm-2.86 12.82-3.74-4.01 3.74-4.01 3.74 4.01-3.74 4.01zm8.91 2.37a.75.75 0 0 1 0 1.5H4.47a.75.75 0 0 1 0-1.5h15.06z" />
+    </svg>
+  )
+}
+
+export function KaggleIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M6.2 3h2.9v10.2L15.6 7h3.6l-6.4 6.2L19.6 21h-3.6l-5.3-6.1-1.6 1.5V21H6.2V3z" />
     </svg>
   )
 }
 
 export const SOCIAL_ICONS = {
-  douyin: DouyinIcon,
-  bilibili: BilibiliIcon,
-  xiaohongshu: XiaohongshuIcon,
+  github: GitHubIcon,
+  linkedin: LinkedInIcon,
+  leetcode: LeetCodeIcon,
+  kaggle: KaggleIcon,
 }
