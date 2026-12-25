@@ -6,24 +6,21 @@ import { useProgress } from '@react-three/drei'
 // 纯动态 UI：随真实进度填充的旋转圆环，无文字。
 // 用 CSS 过渡 + setTimeout 控制淡出/卸载（不依赖 rAF，后台/离屏也可靠）。
 export default function LoadingScreen() {
-  const { progress } = useProgress()
-  // reached：进度是否到过 100%（单向 false→true，避免分批加载的抖动）
+  const { active, progress, loaded } = useProgress()
   const [reached, setReached] = useState(false)
-  const [hiding, setHiding] = useState(false) // 开始淡出
-  const [removed, setRemoved] = useState(false) // 彻底卸载
-  // 记录最高进度，防止分批注册资源时圆环回缩
+  const [hiding, setHiding] = useState(false)
+  const [removed, setRemoved] = useState(false)
   const peak = useRef(0)
   peak.current = Math.max(peak.current, Math.min(Math.max(progress, 0), 100))
 
   useEffect(() => {
-    if (progress >= 100) setReached(true)
-  }, [progress])
+    if (progress >= 100 || (!active && loaded > 0)) setReached(true)
+  }, [active, progress, loaded])
 
-  // 到过 100% 后：停留片刻 → 淡出 → 卸载（一次性，锁定不受后续进度变化影响）
   useEffect(() => {
     if (!reached) return
-    const t1 = setTimeout(() => setHiding(true), 400)
-    const t2 = setTimeout(() => setRemoved(true), 1100)
+    const t1 = setTimeout(() => setHiding(true), 150)
+    const t2 = setTimeout(() => setRemoved(true), 650)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)

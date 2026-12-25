@@ -13,7 +13,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   /* 禁用触底/触顶橡皮筋回弹：必须落在根滚动元素 html 上才在各浏览器可靠生效 */
   overscroll-behavior: none;
 }
@@ -56,7 +55,7 @@ canvas {
   z-index: 1;
   pointer-events: none;
   /* 仅右侧（时间轴所在）压暗，向左平滑渐隐。
-     配合 framer 上限 0.4：时间轴左缘 alpha≈0.75(→0.3)、右侧 1.0(→0.4) */
+     配合 framer 上限 0.42：时间轴左缘 alpha≈0.75、右侧 1.0 */
   background: linear-gradient(
     to right,
     rgba(10, 14, 22, 0) 20%,
@@ -70,21 +69,21 @@ canvas {
   z-index: 10;
 }
 
-/* 固定磨砂右轨：上/右/下溢出屏幕外（无可见边），仅左缘柔化淡入场景；
-   blur 取背后的场景，文字在 .content(z10) 之上保持清晰 */
+/* 固定右轨可读性渐变（无实时 backdrop-filter，滚动不掉帧） */
 .glass-rail {
   position: fixed;
   top: -2px;
   right: -2px;
   bottom: -2px;
-  width: min(680px, 52vw);
+  width: min(680px, 56vw);
   z-index: 3;
   pointer-events: none;
-  background: rgba(10, 14, 22, 0.14);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-  -webkit-mask: linear-gradient(to right, transparent 0%, #000 46%);
-  mask: linear-gradient(to right, transparent 0%, #000 46%);
+  background: linear-gradient(
+    to right,
+    rgba(10, 14, 22, 0) 0%,
+    rgba(10, 14, 22, 0.46) 46%,
+    rgba(10, 14, 22, 0.72) 100%
+  );
 }
 
 /* ---------- 首屏 ---------- */
@@ -94,33 +93,36 @@ canvas {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  /* 标题正文略下移 */
-  padding-bottom: 6vh;
+  padding-bottom: 3.5vh;
 }
 
-/* 首屏底部渐变底色（滚动后由 framer 控制淡出） */
+/* 首屏底部渐变底色：保障浅色标题与正文在 3D 背景上清晰可读，滚动后淡出 */
 .hero-gradient {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 35vh;
+  height: 46vh;
   z-index: 2;
   pointer-events: none;
-  /* 深墨绿；底部(100vh)alpha 0.5，向上到 65vh 处淡为 0（底部 35vh 渐隐带） */
-  background: linear-gradient(to top, rgba(9, 33, 22, 0.5) 0%, rgba(9, 33, 22, 0) 100%);
+  background: linear-gradient(
+    to top,
+    rgba(8, 12, 20, 0.82) 0%,
+    rgba(8, 12, 20, 0.46) 50%,
+    rgba(8, 12, 20, 0) 100%
+  );
 }
 
 .scroll-cue {
-  margin-top: 3vh;
+  margin-top: 2vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-size: 10px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: rgba(244, 241, 234, 0.78);
   pointer-events: none;
 }
 
@@ -132,9 +134,9 @@ canvas {
 .scroll-cue-track {
   position: relative;
   width: 1px;
-  height: 44px;
+  height: 30px;
   overflow: hidden;
-  background: linear-gradient(rgba(244, 241, 234, 0.28), rgba(244, 241, 234, 0.04));
+  background: linear-gradient(rgba(244, 241, 234, 0.36), rgba(244, 241, 234, 0.06));
 }
 
 .scroll-cue-dot {
@@ -162,7 +164,7 @@ canvas {
     opacity: 1;
   }
   100% {
-    transform: translateY(44px);
+    transform: translateY(32px);
     opacity: 0;
   }
 }
@@ -184,14 +186,14 @@ canvas {
   inset: 0;
   z-index: 12;
   pointer-events: none;
-  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', system-ui, sans-serif;
+  font-family: 'Helvetica Neue', system-ui, sans-serif;
 }
 
 /* 发丝内框 */
 .hero-frame {
   position: absolute;
   inset: var(--m);
-  border: 1px solid rgba(244, 241, 234, 0.1);
+  border: 1px solid rgba(244, 241, 234, 0.16);
 }
 
 /* 四角定位标 “+” */
@@ -199,7 +201,7 @@ canvas {
   position: absolute;
   font-size: 13px;
   line-height: 1;
-  color: rgba(244, 241, 234, 0.32);
+  color: rgba(244, 241, 234, 0.48);
 }
 .hero-mark.tl {
   top: var(--m);
@@ -225,17 +227,19 @@ canvas {
 /* 角标元数据小字 */
 .hero-meta {
   position: absolute;
-  font-size: clamp(9px, 0.9vw, 11px);
-  letter-spacing: 0.26em;
+  font-size: clamp(10px, 0.9vw, 11.5px);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   line-height: 1.6;
-  color: rgba(244, 241, 234, 0.46);
+  color: rgba(244, 241, 234, 0.8);
+  text-shadow: 0 1px 10px rgba(8, 12, 20, 0.65);
 }
 .hero-meta .hm-name {
   display: block;
   text-transform: none;
-  letter-spacing: 0.12em;
-  color: rgba(244, 241, 234, 0.7);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: #ffffff;
 }
 .hm-tl {
   top: calc(var(--m) + 16px);
@@ -265,35 +269,36 @@ canvas {
   }
 }
 
-/* ---------- About 叠层（标题 Rancho + 正文 Cormorant Upright） ---------- */
+/* ---------- About 叠层（标题 Mansalva + 正文 Cormorant Upright） ---------- */
 .about {
   text-align: center;
   pointer-events: none;
   padding: 0 24px;
 }
-/* 入场动画放内层：其 fill:both 只锁内层 opacity，不影响外层滚动 opacity */
 .about-intro {
-  animation: fadeDown 1.8s ease both;
+  animation: fadeDown 0.9s ease both;
 }
 
 .about-title {
   font-family: 'Mansalva', cursive;
   font-weight: 400;
-  font-size: clamp(30px, 7.2vw, 80px);
-  line-height: 1;
+  font-size: clamp(36px, 5.6vw, 72px);
+  line-height: 1.04;
   letter-spacing: 0.01em;
-  color: var(--ink);
-  margin-bottom: 0.3em;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(8, 12, 20, 0.78), 0 1px 4px rgba(8, 12, 20, 0.9);
+  margin-bottom: 0.18em;
 }
 
 .about-body {
-  margin: 0.5em auto 0;
-  max-width: min(660px, 88vw);
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', serif;
-  font-weight: 500;
-  font-size: clamp(8px, 1.05vw, 16px);
-  line-height: 1.2;
-  color: var(--ink);
+  margin: 0.35em auto 0;
+  max-width: min(740px, 88vw);
+  font-family: 'Cormorant Upright', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.45;
+  color: rgba(248, 245, 238, 0.95);
+  text-shadow: 0 2px 16px rgba(8, 12, 20, 0.85), 0 1px 3px rgba(8, 12, 20, 0.9);
 }
 
 /* 正文内 ZOOOP 链接：容器是 pointer-events:none，链接需单独开启可点 */
